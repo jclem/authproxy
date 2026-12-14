@@ -21,7 +21,7 @@ jobs:
               with:
                   persist-credentials: false
             - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5
-            - run: npm ci
+            - run: pnpm install --frozen-lockfile
             - run: mise check
             - name: Validate Cloudflare deployment
-              run: npx wrangler deploy --dry-run
+              run: pnpm exec wrangler deploy --dry-run

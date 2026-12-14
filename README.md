@@ -13,11 +13,11 @@ Your application still handles OAuth state validation and token exchange.
 
 ## Development
 
-Use Node 26 and npm. With mise installed, run the following commands.
+Use Node 26 and pnpm. With mise installed, run the following commands.
 
 ```sh
 mise install
-npm ci
+pnpm install --frozen-lockfile
 mise dev
 ```
 
@@ -33,9 +33,9 @@ and the production build. Use `mise fix` to apply Oxfmt and Oxlint fixes.
 ## Cloudflare
 
 Vite+ builds two static pages into `dist/`. Workers Static Assets serves
-`redirect.html` at `/redirect` without a Worker script. Run `npm run build`
-and `npx wrangler dev --local` to preview the built site locally.
+`redirect.html` at `/redirect` without a Worker script. Run `pnpm run build`
+and `pnpm exec wrangler dev --local` to preview the built site locally.
 
-`npm run deploy` builds and publishes the assets with Wrangler. Configure
+`pnpm run deploy` builds and publishes the assets with Wrangler. Configure
 the custom domain in Cloudflare. Keep the Node version in `.node-version`
 aligned with `mise.toml` for Cloudflare builds.
