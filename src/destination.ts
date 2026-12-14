@@ -2,10 +2,12 @@ const key = "redirectUrl";
 
 export function parseDestination(value: string): URL | null {
 	const url = URL.parse(value);
-	if (!url || !["https:", "http:"].includes(url.protocol) || url.username || url.password) {
-		return null;
+	if (!url || url.username || url.password) return null;
+	if (url.protocol === "https:") return url;
+	if (url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) {
+		return url;
 	}
-	return url;
+	return null;
 }
 
 export function readDestination(): URL | null {

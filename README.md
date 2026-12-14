@@ -6,7 +6,8 @@ Use one OAuth callback URL across preview deployments. Register
 your preview's callback URL.
 
 The destination stays in this browser's local storage under `redirectUrl`.
-Only save a trusted HTTP or HTTPS destination. After a three-second countdown,
+Only save a trusted HTTPS destination. HTTP is allowed for local development on
+`localhost`, `127.0.0.1` and `[::1]`. After a three-second countdown,
 Authproxy forwards the provider's query parameters and fragment to that URL.
 Existing query parameters are kept. A provider fragment replaces any saved fragment.
 Your application still handles OAuth state validation and token exchange.
