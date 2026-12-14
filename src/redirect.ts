@@ -3,16 +3,25 @@ import { callbackTarget, readDestination } from "./destination";
 const heading = document.querySelector<HTMLElement>("#message")!;
 const countdown = document.querySelector<HTMLElement>("#countdown")!;
 const panel = document.querySelector<HTMLElement>("#panel")!;
-const link = document.querySelector<HTMLAnchorElement>("#target")!;
+const preview = document.querySelector<HTMLElement>("#target")!;
 const cancel = document.querySelector<HTMLButtonElement>("#cancel")!;
 
 function start() {
+	const { search, hash, pathname } = location;
+	if (search || hash) {
+		try {
+			history.replaceState(null, "", pathname);
+		} catch {
+			heading.textContent = "Could not clear the callback URL. Close this tab and try again.";
+			return;
+		}
+	}
+
 	const destination = readDestination();
 	if (!destination) return;
 
-	const target = callbackTarget(destination, location);
-	link.textContent = target.href;
-	link.href = target.href;
+	const target = callbackTarget(destination, { search, hash });
+	preview.textContent = destination.origin + destination.pathname;
 	panel.hidden = false;
 	heading.textContent = "You are being redirected to:";
 
