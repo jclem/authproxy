@@ -11,6 +11,33 @@ Authproxy forwards the provider's query parameters and fragment to that URL.
 Existing query parameters are kept. A provider fragment replaces any saved fragment.
 Your application still handles OAuth state validation and token exchange.
 
+## Using Authproxy safely
+
+Use a separate OAuth client for development with test accounts and minimal
+scopes. Anyone who controls your saved preview can receive the OAuth response.
+Check who owns the deployment before signing in, especially if a preview URL
+can be reassigned. Clear the saved destination when you're done.
+
+- Use the authorization code flow with PKCE (`S256`). Keep the verifier in
+  your app. Avoid implicit flows that put bearer tokens in the browser URL.
+- Generate a fresh, unpredictable `state` for each sign-in and verify it
+  against the initiating session before redeeming the code. Authproxy forwards
+  the response without verifying it.
+- Use the same `redirect_uri` at the token endpoint as in the authorization
+  request (`https://authproxy.dev/redirect` for the hosted service).
+  Keep client secrets out of URLs and browser storage.
+
+The saved destination is shared by tabs on the same origin in this browser
+profile. Switching previews can affect an in-progress sign-in. The countdown
+gives you a chance to cancel, but it cannot verify the destination for you.
+
+You also trust Authproxy's deployed JavaScript and hosting provider. The
+callback query string reaches Cloudflare and may appear in request logs.
+The browser keeps the fragment out of the HTTP request, but page scripts
+can read it. Treat callback URLs as sensitive when sharing logs or screenshots.
+
+See [OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700).
+
 ## Development
 
 Use Node 26 and pnpm. With mise installed, run the following commands.
