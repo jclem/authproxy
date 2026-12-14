@@ -12,9 +12,25 @@
 	--accent: #212322;
 	--contrast: white;
 	--surface: white;
+	--brand: #202221;
+	--callback-bg: #f5f6f6;
 	--r: 11px;
 	--body: "dm-sans";
 	--mono: ui-monospace;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		color-scheme: dark;
+		--bg: #131514;
+		--ink: #f0f2f1;
+		--dim: #b0b6b3;
+		--line: #414643;
+		--accent: var(--ink);
+		--contrast: var(--bg);
+		--surface: #1c1f1d;
+		--brand: var(--ink);
+		--callback-bg: #252927;
+	}
 }
 * {
 	box-sizing: border-box;
@@ -308,8 +324,8 @@ button:not(:disabled):active {
 }
 .brand svg {
 	width: 33px;
-	background: #202221;
-	color: white;
+	background: var(--brand);
+	color: var(--contrast);
 	padding: 6px;
 	border-radius: 10px;
 }
@@ -349,7 +365,7 @@ label {
 	margin-bottom: 24px;
 }
 .provider .line {
-	background: #f5f6f6;
+	background: var(--callback-bg);
 	border-radius: 12px;
 	gap: 0;
 	padding-right: 8px;
@@ -358,7 +374,7 @@ label {
 	border: 0;
 }
 #copy {
-	background: white;
+	background: var(--surface);
 	color: var(--ink);
 	min-width: 0;
 	padding: 7px 10px;
@@ -375,6 +391,12 @@ input {
 	box-shadow: 0 1px 2px #0001;
 	font-family: inherit;
 	font-size: 15px;
+}
+@media (prefers-color-scheme: dark) {
+	input {
+		--field: var(--surface);
+		border-color: #666e6a;
+	}
 }
 .saved {
 	margin-top: 18px;
