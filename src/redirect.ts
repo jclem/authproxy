@@ -1,4 +1,4 @@
-import { callbackTarget, readDestination } from "./destination";
+import { callbackTarget, DuplicateParameterError, readDestination } from "./destination";
 
 const heading = document.querySelector<HTMLElement>("#message")!;
 const countdown = document.querySelector<HTMLElement>("#countdown")!;
@@ -42,6 +42,9 @@ function start() {
 
 try {
 	start();
-} catch {
-	heading.textContent = "Could not read browser storage";
+} catch (error) {
+	heading.textContent =
+		error instanceof DuplicateParameterError
+			? "Duplicate OAuth parameters. Check your destination and restart sign-in."
+			: "Could not read browser storage";
 }
