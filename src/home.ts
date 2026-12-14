@@ -54,7 +54,9 @@ form.addEventListener("submit", (event) => {
 	event.preventDefault();
 	const url = parseDestination(input.value);
 	if (!url) {
-		input.setCustomValidity("Enter an HTTP or HTTPS URL without a username or password.");
+		input.setCustomValidity(
+			"Enter an HTTPS URL without credentials. HTTP is allowed only on localhost, 127.0.0.1 or [::1].",
+		);
 		input.reportValidity();
 		return;
 	}
