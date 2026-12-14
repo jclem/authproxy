@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Authproxy</title>
+		<link rel="stylesheet" href="/src/style.css" />
+		<script type="module" src="/src/home.ts"></script>
+	</head>
+	<body>
+		<main>
+			<h1><a href="/">Authproxy</a></h1>
+			<p>
+				Authproxy allows you to develop against OAuth providers that do not accept wildcard
+				callback URLs. This is useful, for example, when wanting to use OAuth providers like
+				GitHub or Twitter with Vercel preview deployments.
+			</p>
+			<div class="settings">
+				<section>
+					<h2>Redirect URL for Your OAuth App</h2>
+					<div class="row">
+						<code id="callback">https://authproxy.dev/redirect</code>
+						<button id="copy" title="Click to copy" aria-label="Copy redirect URL">
+							📋
+						</button>
+					</div>
+				</section>
+				<section>
+					<h2>Current Authproxy Redirect URL</h2>
+					<div class="row">
+						<code><a id="current">&lt;none&gt;</a></code>
+						<button
+							id="clear"
+							disabled
+							title="Click to clear redirect URL"
+							aria-label="Clear redirect URL"
+						>
+							<span>❌</span>
+						</button>
+					</div>
+				</section>
+				<form>
+					<h2>Set Authproxy Redirect URL</h2>
+					<div class="field">
+						<label for="url">URL</label>
+						<input
+							id="url"
+							name="url"
+							type="url"
+							placeholder="https://www.example.com"
+							required
+							aria-describedby="hint"
+						/>
+						<p id="hint">
+							When you come back to Authproxy, this is the URL you'll be redirected
+							to, along with whatever query parameters were added by the provider.
+						</p>
+					</div>
+					<button type="submit">Set redirect URL</button>
+				</form>
+				<p id="status" role="status"></p>
+			</div>
+			<noscript>Enable JavaScript to configure redirects.</noscript>
+		</main>
+		<footer>
+			Authproxy was built by
+			<a href="https://www.jclem.net" title="Link to Jonathan Clem's personal home page"
+				>Jonathan Clem</a
+			>.
+		</footer>
+	</body>
+</html>

@@ -1,0 +1,27 @@
+[tools]
+node = "26"
+pnpm = "11.10.0"
+
+[tasks.dev]
+run = "pnpm run dev"
+
+[tasks.fix]
+run = "pnpm run fix"
+
+[tasks.check]
+depends = ["check:*"]
+
+[tasks."check:fmt"]
+run = "pnpm run fmt --check"
+
+[tasks."check:lint"]
+run = "pnpm run lint"
+
+[tasks."check:types"]
+run = "pnpm run typecheck"
+
+[tasks."check:test"]
+run = "pnpm test"
+
+[tasks."check:build"]
+run = "pnpm run build"

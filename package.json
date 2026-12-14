@@ -1,55 +1,39 @@
 {
-  "name": "@jclem/authproxy",
-  "description": "A proxy for working with OAuth providers",
-  "version": "0.6.0",
-  "author": "Jonathan Clem <j@jclem.me>",
-  "bin": "script/start",
-  "bugs": {
-    "url": "https://github.com/jclem/authproxy/issues"
-  },
-  "dependencies": {
-    "next": "12.3.0",
-    "react": "18.2.0",
-    "react-dom": "18.2.0"
-  },
-  "files": [
-    ".next/",
-    "public/",
-    "script/",
-    "LICENSE.md",
-    "next.config.js"
-  ],
-  "devDependencies": {
-    "@types/node": "18.7.18",
-    "@types/react": "18.0.20",
-    "@types/react-dom": "18.0.6",
-    "autoprefixer": "^10.4.11",
-    "eslint": "8.23.1",
-    "eslint-config-next": "12.3.0",
-    "konk": "^0.10.0",
-    "postcss": "^8.4.16",
-    "prettier": "^2.7.1",
-    "tailwindcss": "^3.1.8",
-    "typescript": "4.8.3"
-  },
-  "homepage": "https://github.com/jclem/authproxy#readme",
-  "keywords": [
-    "oauth"
-  ],
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/jclem/authproxy.git"
-  },
-  "scripts": {
-    "build": "NODE_ENV=production next build",
-    "check": "konk run c -L -n 'check:*'",
-    "check:format": "prettier --check .",
-    "check:lint": "eslint .",
-    "dev": "next dev",
-    "fix": "konk run s -L -n 'fix:*'",
-    "fix:format": "prettier --write . --loglevel warn",
-    "lint": "next lint",
-    "start": "next start"
-  }
+	"name": "@jclem/authproxy",
+	"version": "0.6.0",
+	"private": true,
+	"description": "A proxy for working with OAuth providers",
+	"keywords": [
+		"oauth"
+	],
+	"homepage": "https://github.com/jclem/authproxy#readme",
+	"bugs": {
+		"url": "https://github.com/jclem/authproxy/issues"
+	},
+	"license": "MIT",
+	"author": "Jonathan Clem <j@jclem.me>",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/jclem/authproxy.git"
+	},
+	"type": "module",
+	"scripts": {
+		"dev": "vp dev",
+		"build": "vp build",
+		"preview": "vp preview",
+		"check": "vp check",
+		"fix": "vp check --fix",
+		"test": "vp test run",
+		"deploy": "pnpm run build && wrangler deploy",
+		"fmt": "vp fmt",
+		"lint": "vp lint",
+		"typecheck": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"cf": "^1.1.0",
+		"typescript": "^7.0.2",
+		"vite-plus": "^1.10.0",
+		"wrangler": "^4.173.1"
+	},
+	"packageManager": "pnpm@11.10.0"
 }

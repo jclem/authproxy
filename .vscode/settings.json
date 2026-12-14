@@ -1,15 +1,6 @@
 {
-  "editor.codeActionsOnSave": {
-    "source.organizeImports": true
-  },
-  "editor.formatOnSave": true,
-  "files.associations": {
-    "*.css": "tailwindcss"
-  },
-  "files.exclude": {
-    ".vercel/": true,
-    ".next/": true,
-    "node_modules/": true,
-    "next-env.d.ts": true
-  }
+	"editor.insertSpaces": false,
+	"editor.tabSize": 4,
+	"editor.formatOnSave": true,
+	"files.exclude": { "dist": true, "node_modules": true, ".wrangler": true }
 }
