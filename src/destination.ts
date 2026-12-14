@@ -8,12 +8,46 @@ export function parseDestination(value: string): URL | null {
 	return url;
 }
 
+const lifetime = 24 * 60 * 60 * 1000;
+
+export function savedDestination() {
+	const value = localStorage.getItem(key);
+	if (!value) return null;
+
+	// Legacy destinations have no timestamp. Keep them available for review only.
+	if (!value.startsWith("{")) {
+		const url = parseDestination(value);
+		return url && { url, active: false };
+	}
+
+	let record: unknown;
+	try {
+		record = JSON.parse(value);
+	} catch {
+		return null;
+	}
+	if (
+		!record ||
+		typeof record !== "object" ||
+		!("url" in record) ||
+		typeof record.url !== "string"
+	)
+		return null;
+	const url = parseDestination(record.url);
+	if (!url) return null;
+	const savedAt =
+		"savedAt" in record && typeof record.savedAt === "number" ? record.savedAt : NaN;
+	const age = Date.now() - savedAt;
+	return { url, active: age >= 0 && age < lifetime };
+}
+
 export function readDestination(): URL | null {
-	return parseDestination(localStorage.getItem(key) ?? "");
+	const saved = savedDestination();
+	return saved?.active ? saved.url : null;
 }
 
 export function saveDestination(url: URL | null) {
-	if (url) localStorage.setItem(key, url.href);
+	if (url) localStorage.setItem(key, JSON.stringify({ url: url.href, savedAt: Date.now() }));
 	else localStorage.removeItem(key);
 }
 

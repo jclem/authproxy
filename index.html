@@ -61,7 +61,7 @@
 					<label for="url">Your app’s callback URL</label>
 					<p id="hint">
 						Enter the full sign-in callback URL for an app you trust. Update it here
-						when you switch previews.
+						when you switch previews. Save it again after 24 hours.
 					</p>
 					<div class="line">
 						<input
@@ -93,6 +93,11 @@
 					<span>Saved URL</span><a id="current" data-empty="None yet">None yet</a
 					><button id="clear" type="button" disabled>Clear</button>
 				</div>
+				<p id="expired" hidden>
+					Forwarding is paused.
+					<button type="button" id="review">Review the saved URL</button>
+					and save it again to resume.
+				</p>
 				<section class="after">
 					<h2>What happens after I save?</h2>
 					<p>

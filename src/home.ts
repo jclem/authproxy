@@ -1,4 +1,4 @@
-import { parseDestination, readDestination, saveDestination } from "./destination";
+import { parseDestination, savedDestination, saveDestination } from "./destination";
 
 const form = document.querySelector("form")!;
 const input = document.querySelector("input")!;
@@ -16,10 +16,13 @@ const copyLabel = copy.innerHTML;
 let copyTimer: number;
 function refresh() {
 	try {
-		const url = readDestination();
+		const saved = savedDestination();
+		const url = saved?.url;
+		const expired = saved && !saved.active;
+		document.querySelector<HTMLElement>("#expired")!.hidden = !expired;
 		clear.disabled = !url;
 		current.textContent = url?.href ?? current.dataset.empty!;
-		if (url) current.href = url.href;
+		if (saved?.active) current.href = saved.url.href;
 		else current.removeAttribute("href");
 	} catch {
 		status.textContent = "Allow site storage in this browser to save a destination.";
@@ -74,6 +77,12 @@ copy.addEventListener("click", async () => {
 	} catch {
 		status.textContent = "Select the callback URL and copy it manually.";
 	}
+});
+
+document.querySelector("#review")!.addEventListener("click", () => {
+	input.value = current.textContent;
+	input.setCustomValidity("");
+	input.focus();
 });
 
 window.addEventListener("storage", refresh);

@@ -5,6 +5,11 @@ Use one OAuth callback URL across preview deployments. Register
 [Authproxy](https://authproxy.dev) in the browser you use for sign-in and save
 your preview's callback URL.
 
+Forwarding expires 24 hours after you save a destination. Older entries with
+no timestamp also require confirmation. Review the saved URL and save it again
+before restarting sign-in. Expiration stops forwarding but leaves the URL in
+this browser until you clear or replace it.
+
 The destination stays in this browser's local storage under `redirectUrl`.
 Only save a trusted HTTP or HTTPS destination. After a three-second countdown,
 Authproxy forwards the provider's query parameters and fragment to that URL.

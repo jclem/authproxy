@@ -180,6 +180,7 @@ button:not(:disabled):active {
 	color: var(--ink);
 	text-underline-offset: 3px;
 }
+#review,
 #clear {
 	font-size: 13px;
 	text-decoration: underline;

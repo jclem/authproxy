@@ -25,7 +25,17 @@ function start() {
 		remaining--;
 		if (remaining === 0) {
 			window.clearInterval(timer);
-			location.replace(target.href);
+			try {
+				if (readDestination()?.href === destination.href) {
+					location.replace(target.href);
+					return;
+				}
+			} catch {
+				// Do not forward if storage became unavailable during the countdown.
+			}
+			stop();
+			panel.hidden = true;
+			heading.textContent = "Destination expired or changed. Review it and restart sign-in.";
 		} else render();
 	}, 1000);
 
