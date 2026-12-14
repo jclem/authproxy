@@ -147,18 +147,12 @@ button {
 	background: none;
 	padding: 0;
 }
-button:not(#clear) {
+button[type="submit"],
+#cancel {
 	padding: 14px 19px;
 	min-height: 49px;
 	border-radius: var(--r, 8px);
 	white-space: nowrap;
-}
-#copy {
-	border: 1px solid var(--line);
-	min-width: 100px;
-}
-button[type="submit"],
-#cancel {
 	background: var(--accent);
 	color: var(--contrast, white);
 }
@@ -282,11 +276,6 @@ button:not(:disabled):active {
 		font-size: 12px;
 		padding: 10px;
 	}
-	#copy {
-		min-width: 74px;
-		padding: 10px;
-		font-size: 12px;
-	}
 	footer {
 		gap: 6px;
 	}
@@ -390,11 +379,11 @@ label {
 #copy {
 	background: var(--surface);
 	color: var(--ink);
-	min-width: 0;
-	padding: 7px 10px;
+	border: 1px solid var(--line);
+	gap: 6px;
+	padding: 6px 10px;
 	font-size: 12px;
 	border-radius: 7px;
-	min-height: 0;
 	box-shadow: 0 2px 2px #0001;
 }
 form .line {
@@ -421,18 +410,20 @@ footer {
 }
 
 @media (max-width: 500px) {
+	.provider .line {
+		padding-right: 4px;
+	}
 	#copy {
-		min-width: 42px;
-		padding: 10px;
-		font-size: 12px;
+		min-width: 32px;
+		padding: 5px 6px;
 	}
 	#copy:has(svg) {
 		font-size: 0;
 		gap: 0;
 	}
 	#copy svg {
-		width: 18px;
-		height: 18px;
+		width: 16px;
+		height: 16px;
 	}
 	#callback {
 		font-size: 12px;
