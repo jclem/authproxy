@@ -60,6 +60,10 @@ form.addEventListener("submit", (event) => {
 	update(url);
 });
 
+// Only allow input once the browser's default form submission is intercepted.
+input.disabled = false;
+form.querySelector<HTMLButtonElement>('button[type="submit"]')!.disabled = false;
+
 clear.addEventListener("click", () => update(null));
 copy.addEventListener("click", async () => {
 	try {
