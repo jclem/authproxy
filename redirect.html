@@ -2,33 +2,57 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
 		<meta name="referrer" content="no-referrer" />
-		<title>Authproxy</title>
+		<title>Authproxy · Redirect</title>
 		<link rel="stylesheet" href="/src/style.css" />
 		<script type="module" src="/src/redirect.ts"></script>
 	</head>
-	<body>
-		<main>
-			<h1><a href="/">Authproxy</a></h1>
-			<p>
-				Authproxy allows you to develop against OAuth providers that do not accept wildcard
-				callback URLs. This is useful, for example, when wanting to use OAuth providers like
-				GitHub or Twitter with Vercel preview deployments.
-			</p>
-			<p id="message" role="status">You have no redirect URL set.</p>
-			<div id="panel" hidden>
-				<code><a id="target" rel="noreferrer"></a></code>
-				<p id="countdown" role="timer"></p>
-				<button id="cancel">Cancel redirect</button>
-			</div>
-			<noscript>Enable JavaScript to continue.</noscript>
-		</main>
-		<footer>
-			Authproxy was built by
-			<a href="https://www.jclem.net" title="Link to Jonathan Clem's personal home page"
-				>Jonathan Clem</a
-			>.
-		</footer>
+	<body data-redirect>
+		<div class="app">
+			<header>
+				<a href="/" class="brand"
+					><svg
+						aria-hidden="true"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.7"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<path
+							d="M3 17h3C12 17 12 7 18 7h3m-4-4 4 4-4 4M3 7h3q2 0 3 2m6 6q1 2 3 2h3m-4-4 4 4-4 4"
+						/></svg
+					>Authproxy</a
+				>
+			</header>
+			<main class="return">
+				<p id="message" role="status">No redirect URL saved.</p>
+				<div id="panel" hidden>
+					<a id="target" rel="noreferrer"></a>
+					<p id="countdown" role="timer"></p>
+					<button id="cancel">Cancel redirect</button>
+				</div>
+				<a href="/">Configure redirect</a>
+			</main>
+			<noscript>Enable JavaScript to use Authproxy.</noscript>
+			<footer>
+				<span class="local"
+					><svg
+						aria-hidden="true"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.7"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<rect x="5" y="10" width="14" height="11" rx="3" />
+						<path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" /></svg
+					>Saved in this browser</span
+				><span>By <a href="https://www.jclem.net">Jonathan Clem</a></span>
+			</footer>
+		</div>
 	</body>
 </html>

@@ -12,11 +12,13 @@ if (import.meta.env.DEV) {
 	callback.textContent = new URL("/redirect", location.origin).href;
 }
 
+const copyLabel = copy.innerHTML;
+let copyTimer: number;
 function refresh() {
 	try {
 		const url = readDestination();
 		clear.disabled = !url;
-		current.textContent = url?.href ?? "<none>";
+		current.textContent = url?.href ?? current.dataset.empty!;
 		if (url) current.href = url.href;
 		else current.removeAttribute("href");
 	} catch {
@@ -24,18 +26,26 @@ function refresh() {
 	}
 }
 
+let messageTimer: number;
 function update(url: URL | null) {
 	try {
 		saveDestination(url);
 		form.reset();
 		refresh();
-		status.textContent = "";
+		clearTimeout(messageTimer);
+		messageTimer = window.setTimeout(() => {
+			status.textContent = "";
+		}, 2200);
+		status.textContent = url ? "Destination saved." : "Destination cleared.";
 	} catch {
 		status.textContent =
 			"Could not change the destination. Check your browser storage settings.";
 	}
 }
 
+input.addEventListener("input", () => {
+	status.textContent = "";
+});
 input.addEventListener("input", () => input.setCustomValidity(""));
 form.addEventListener("submit", (event) => {
 	event.preventDefault();
@@ -52,9 +62,15 @@ clear.addEventListener("click", () => update(null));
 copy.addEventListener("click", async () => {
 	try {
 		await navigator.clipboard.writeText(callback.textContent.trim());
-		copy.textContent = "✅";
+		clearTimeout(copyTimer);
+		copy.textContent = "Copied";
+		status.textContent = "Callback URL copied.";
 		copy.setAttribute("aria-label", "Copied");
-		status.textContent = "";
+		copyTimer = window.setTimeout(() => {
+			copy.innerHTML = copyLabel;
+			copy.setAttribute("aria-label", "Copy callback URL");
+			if (status.textContent === "Callback URL copied.") status.textContent = "";
+		}, 1800);
 	} catch {
 		status.textContent = "Select the callback URL and copy it manually.";
 	}
