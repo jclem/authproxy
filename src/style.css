@@ -1,0 +1,160 @@
+*,
+::before,
+::after {
+	box-sizing: border-box;
+}
+html {
+	font-family:
+		ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+		"Segoe UI Symbol", "Noto Color Emoji";
+	line-height: 1.5;
+	color: #3f3f46;
+	background: #fafafa;
+}
+body {
+	margin: 0 auto;
+	max-width: 42rem;
+	padding: 1rem;
+}
+@media (min-width: 640px) {
+	body {
+		padding: 2rem;
+	}
+}
+main,
+.settings,
+section,
+form,
+.field,
+#panel:not([hidden]) {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+main,
+#panel:not([hidden]),
+form {
+	gap: 1rem;
+}
+.settings {
+	gap: 1.5rem;
+}
+form,
+.field {
+	align-items: flex-start;
+}
+h1,
+h2,
+p {
+	margin: 0;
+}
+h1,
+h2,
+label,
+#message:has(+ #panel:not([hidden])) {
+	font-weight: 600;
+}
+h1 {
+	font-size: 1.25rem;
+	line-height: 1.75rem;
+}
+h2 {
+	font-size: inherit;
+}
+a[href] {
+	color: #0284c7;
+}
+label,
+footer {
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+}
+footer {
+	margin-top: 4rem;
+}
+code {
+	font-family:
+		ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+		monospace;
+	overflow-wrap: anywhere;
+}
+button,
+input,
+.row code {
+	padding: 0.25rem 0.5rem;
+	border: 1px solid #d4d4d8;
+	border-radius: 0.25rem;
+}
+button,
+input {
+	font: inherit;
+	color: inherit;
+}
+input {
+	max-width: 100%;
+}
+input::placeholder {
+	color: #9ca3af;
+}
+button {
+	cursor: pointer;
+	background: #e4e4e7;
+	box-shadow: 0 1px 2px 0 rgb(0 0 0 / 5%);
+}
+button:hover {
+	background: #d4d4d8;
+}
+button:disabled {
+	cursor: not-allowed;
+	color: #52525b;
+	border: none;
+	background: #f4f4f5;
+}
+button:disabled span {
+	opacity: 0.25;
+}
+.row {
+	display: flex;
+}
+.row code {
+	width: 100%;
+	min-width: 0;
+	padding: 0.5rem;
+	border-radius: 0.25rem 0 0 0.25rem;
+}
+.row button {
+	width: 4rem;
+	border-left: 0;
+	border-radius: 0 0.25rem 0.25rem 0;
+}
+#status:empty {
+	display: none;
+}
+#countdown {
+	position: relative;
+	top: 1rem;
+	margin: auto;
+	width: 6rem;
+	height: 6rem;
+	text-align: center;
+	padding-top: 22px;
+	font-size: 3rem;
+	line-height: 1;
+	font-weight: 700;
+}
+#countdown::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: 1px dashed #94a3b8;
+	border-radius: 50%;
+	animation: spin 16s linear infinite;
+}
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+#cancel {
+	margin-top: 2rem;
+}

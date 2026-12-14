@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="referrer" content="no-referrer" />
+		<title>Authproxy</title>
+		<link rel="stylesheet" href="/src/style.css" />
+		<script type="module" src="/src/redirect.ts"></script>
+	</head>
+	<body>
+		<main>
+			<h1><a href="/">Authproxy</a></h1>
+			<p>
+				Authproxy allows you to develop against OAuth providers that do not accept wildcard
+				callback URLs. This is useful, for example, when wanting to use OAuth providers like
+				GitHub or Twitter with Vercel preview deployments.
+			</p>
+			<p id="message" role="status">You have no redirect URL set.</p>
+			<div id="panel" hidden>
+				<code><a id="target" rel="noreferrer"></a></code>
+				<p id="countdown" role="timer"></p>
+				<button id="cancel">Cancel redirect</button>
+			</div>
+			<noscript>Enable JavaScript to continue.</noscript>
+		</main>
+		<footer>
+			Authproxy was built by
+			<a href="https://www.jclem.net" title="Link to Jonathan Clem's personal home page"
+				>Jonathan Clem</a
+			>.
+		</footer>
+	</body>
+</html>

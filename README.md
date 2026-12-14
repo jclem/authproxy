@@ -1,12 +1,41 @@
 # Authproxy
 
-Authproxy allows you to develop against OAuth providers that do not accept
-wildcard callback URLs. This is useful, for example, when wanting to use OAuth
-providers like GitHub or Twitter with Vercel preview deployments.
+Use one OAuth callback URL across preview deployments. Register
+`https://authproxy.dev/redirect` with your provider, then visit
+[Authproxy](https://authproxy.dev) in the browser you use for sign-in and save
+your preview's callback URL.
+
+The destination stays in this browser's local storage under `redirectUrl`.
+Only save a trusted HTTP or HTTPS destination. After a three-second countdown,
+Authproxy forwards the provider's query parameters and fragment to that URL.
+Existing query parameters are kept. A provider fragment replaces any saved fragment.
+Your application still handles OAuth state validation and token exchange.
 
 ## Development
 
-```shell
-$ npm ci
-$ npm run dev
+Use Node 26 and npm. With mise installed, run the following commands.
+
+```sh
+mise install
+npm ci
+mise dev
 ```
+
+Save a local destination, then open `/redirect?code=demo&state=test#example`
+on the same origin to exercise the callback. In development, the displayed and
+copied callback URL uses the current origin (normally `http://localhost:5173/redirect`).
+Production builds use `https://authproxy.dev/redirect`.
+
+Run `mise check` for all `check:*` tasks, or run an individual task such as
+`mise check:lint`. The checks cover formatting, linting, TypeScript, tests,
+and the production build. Use `mise fix` to apply Oxfmt and Oxlint fixes.
+
+## Cloudflare
+
+Vite+ builds two static pages into `dist/`. Workers Static Assets serves
+`redirect.html` at `/redirect` without a Worker script. Run `npm run build`
+and `npx wrangler dev --local` to preview the built site locally.
+
+`npm run deploy` builds and publishes the assets with Wrangler. Configure
+the custom domain in Cloudflare. Keep the Node version in `.node-version`
+aligned with `mise.toml` for Cloudflare builds.

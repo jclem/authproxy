@@ -1,6 +1,0 @@
-#!/bin/sh
-
-set -e
-
-cd node_modules/@jclem/authproxy
-npm start

@@ -1,0 +1,26 @@
+[tools]
+node = "26"
+
+[tasks.dev]
+run = "npm run dev"
+
+[tasks.fix]
+run = "npm run fix"
+
+[tasks.check]
+depends = ["check:*"]
+
+[tasks."check:fmt"]
+run = "npm run fmt -- --check"
+
+[tasks."check:lint"]
+run = "npm run lint"
+
+[tasks."check:types"]
+run = "npm run typecheck"
+
+[tasks."check:test"]
+run = "npm test"
+
+[tasks."check:build"]
+run = "npm run build"
