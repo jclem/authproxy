@@ -35,5 +35,5 @@
 		"vite-plus": "^1.10.0",
 		"wrangler": "^4.173.1"
 	},
-	"packageManager": "pnpm@11.10.0"
+	"packageManager": "pnpm@12.29.0"
 }
